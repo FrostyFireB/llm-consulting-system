@@ -1,0 +1,53 @@
+services:
+  auth_service:
+    build:
+      context: ./auth_service
+    container_name: auth_service
+    env_file:
+      - ./auth_service/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./auth_service:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  web_service:
+    build:
+      context: ./web_service
+    container_name: web_service
+    env_file:
+      - ./web_service/.env
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./web_service:/app
+    depends_on:
+      - redis
+      - rabbitmq
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
+
+  celery_worker:
+    build:
+      context: ./web_service
+    container_name: celery_worker
+    env_file:
+      - ./web_service/.env
+    volumes:
+      - ./web_service:/app
+    depends_on:
+      - redis
+      - rabbitmq
+    command: celery -A app.infra.celery_app.celery_app worker --loglevel=info
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
