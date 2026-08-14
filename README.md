@@ -59,13 +59,14 @@
 
 ## Запуск проекта
 
-Перед запуском нужно заполнить файл:
+Перед запуском нужно создать рабочий файл окружения на основе примера:
 
-```env
-web_service/.env.example
+```bash
+cp auth_service/.env.example auth_service/.env
+cp web_service/.env.example web_service/.env
 ```
 
-В нём должен быть указан ключ OpenRouter:
+Затем в `web_service/.env` нужно указать ключ OpenRouter:
 
 ```env
 OPENROUTER_API_KEY=sk-or-v1-...
@@ -106,7 +107,7 @@ guest
 
 ```json
 {
-  "email": "sophie@example.com",
+  "email": "perfilova@example.com",
   "password": "123456"
 }
 ```
@@ -119,7 +120,7 @@ guest
 
 ```json
 {
-  "email": "sophie@example.com",
+  "email": "perfilova@example.com",
   "password": "123456"
 }
 ```
